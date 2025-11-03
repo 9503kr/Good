@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오늘의 착한 행동</title>
+  <style>
+    body {
+      font-family: "Noto Sans KR", sans-serif;
+      background-color: #FFF9C4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      height: 100vh;
+      margin: 0;
+      padding-top: 60px;
+    }
+    h1 {
+      color: #333;
+      font-size: 1.8em;
+      margin-bottom: 30px;
+    }
+    .box {
+      width: 80%;
+      background-color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 20px;
+      font-size: 1.1em;
+      text-align: center;
+      margin-bottom: 20px;
+      min-height: 60px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .button {
+      width: 80px;
+      height: 80px;
+      border: none;
+      border-radius: 50%;
+      background-color: #FF8A80;
+      color: #fff;
+      font-size: 1.4em;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .button:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <h1>오늘의 착한 행동</h1>
+
+  <div id="goodDeed" class="box">오늘의 착한 행동을 눌러보세요 🌷</div>
+  <div id="quote" class="box">동기부여 명언이 여기에 표시됩니다 ✨</div>
+  <button class="button" onclick="generate()">🌸</button>
+
+  <script>
+    const deeds = [
+      "길에 떨어진 쓰레기를 하나 주워보기",
+      "가족에게 따뜻한 말 한마디 건네기",
+      "오늘 하루 감사한 일 세 가지 적기",
+      "친구에게 격려 메시지 보내기",
+      "식사 후 설거지 도와주기",
+      "엘리베이터 문을 잡아주기",
+      "칭찬 한마디 전하기",
+      "스스로에게 긍정적인 말 하기"
+    ];
+
+    const quotes = [
+      "작은 선행이 세상을 밝힌다. – 톨스토이",
+      "친절은 귀가 들리지 않아도, 눈이 보이지 않아도 느낄 수 있다. – 마크 트웨인",
+      "감사는 우리가 가진 것을 충분하게 만든다.",
+      "당신의 미소는 누군가의 하루를 바꿀 수 있다.",
+      "세상에 빛을 더하는 일은 늘 당신부터 시작된다.",
+      "사소한 친절이 누군가에게는 큰 희망이 된다."
+    ];
+
+    function generate() {
+      const deed = deeds[Math.floor(Math.random() * deeds.length)];
+      const quote = quotes[Math.floor(Math.random() * quotes.length)];
+      document.getElementById("goodDeed").textContent = deed;
+      document.getElementById("quote").textContent = quote;
+    }
+  </script>
+</body>
+</html>
